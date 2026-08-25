@@ -1,0 +1,46 @@
+version: v2
+
+plugins:
+  # Genera codigo protobuf para ( mensajes y enumeraciones )
+  - remote: buf.build/protocolbuffers/go
+    # Directorio ( path ) donde generar el codigo
+    out: gen
+    opt:
+      - paths=source_relative
+
+  # Genera codigo para servicios grpc
+  - remote: buf.build/grpc/go
+    # Directorio ( path ) donde generar el codigo
+    out: gen
+    opt:
+      - paths=source_relative
+
+# managed:
+# true activa el modo administrado,
+# enabled: true
+# es una lista de reglas de 'anulación' para la lista de opciones de campo
+# override:
+# Modifica go_package_prefix
+# a github.com/viktor-ok/chapter5/gen
+# para todos los archivos
+# - file_option: go_package_prefix
+#   value: github.com/viktor-ok/chapter5/gen
+
+# Debido a que este ejemplo utiliza el modo administrado (managed mode),
+# excluya Protovalidate de cualquier actualización de go_package.
+# disable:
+#   - file_option: go_package
+#     module: buf.build/bufbuild/protovalidate
+
+#
+#
+### De esta manera se genera el codigo trabajando directamente con ( protoc y grpc ) ###
+#
+#   $ protoc --go_out=. \
+#     --go_opt=paths=source_relative \
+#     --go-grpc_out=. \
+#     --go-grpc_opt=paths=source_relative \
+#     proto/dummy/v1/dummy.proto
+
+#
+# ------------------------------------------------------------------------------------------------------- |

@@ -1,0 +1,47 @@
+
+### Documentation for this chapter ###
+
+# creamos el go.mod en cada pkg (client, server)
+# ubicados en el directorio en cuestion.
+  * go mod init gitlab.com/vitorie/chapter4/client
+
+# ----------------------------------------------------------------------- |
+
+# Generamos el go.work pasando el nombre de cada paquete que contiene (go.mod)
+    go work init client server
+
+# ----------------------------------------------------------------------- |
+
+# Comando (protoc) para generar codigo de archivos (.proto)
+
+protoc --go_out=. \
+go_opt=module=gitlab.com/vitorie/chapter4/ \
+--go-grpc_out=. \
+--go-grpc_opt=module=gitlab.com/vitorie/chapter4/ \
+proto/dummy/v1/dummy.proto
+
+# go_opt=module y go-grpc_opt=module
+# le indican a protoc que module debe eliminarse de la ruta
+# pasada en el archivo .proto en la (option go_package = "/...")
+
+# los archivos se generaran en en la ruta /v1 especificada
+# por el go_package dentro del .proto
+
+# ----------------------------------------------------------------------- |
+
+# genera el archivo de configuracion buf.yaml
+  * buf config init
+
+# ----------------------------------------------------------------------- |
+
+# to execute only the server in pkg server atraves de bazel
+ bazel run //server:server 0.0.0.0:50051
+
+# to execute only the client in pkg client atraves de bazel
+ bazel run //client:client 0.0.0.0:50051
+
+# ----------------------------------------------------------------------- |
+
+The bidirectional streaming API ...
+
+

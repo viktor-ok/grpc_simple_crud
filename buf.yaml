@@ -1,0 +1,21 @@
+# For details on buf.yaml configuration, visit https://buf.build/docs/configuration/v2/buf-yaml
+version: v2
+
+# especifica ruta de archivos de proto
+modules:
+  - path: proto
+# Protovalidate está disponible a través del Buf Schema Registry
+# y proporciona las extensiones, opciones
+# y mensajes de Protobuf que impulsan la validación.
+deps:
+  - buf.build/bufbuild/protovalidate
+lint:
+  use:
+    - STANDARD
+  except:
+    # no es necesario que la ruta de los pkg coincidan
+    # con el nombre de su pkg. [se excluye esta regla]
+    - PACKAGE_DIRECTORY_MATCH
+breaking:
+  use:
+    - FILE
